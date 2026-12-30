@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Note: there is no <uses-permission android:name="android.permission.INTERNET" />.
+  The app literally cannot make network calls — everything runs on-device.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:label="Pocket Gemma"
+        android:theme="@style/Theme.PocketGemma"
+        android:supportsRtl="true"
+        android:allowBackup="true"
+        android:largeHeap="true">
+        <!--
+          adjustResize: tell Android to report the keyboard as a window inset
+          instead of panning the whole window upward. Compose then reacts to
+          the inset and shrinks the layout, keeping all UI visible.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
